@@ -1,0 +1,393 @@
+{
+  "conditions": [
+    {
+      "id": "wound_cut",
+      "name": "Cut / Laceration",
+      "category": "wound",
+      "danger_signs": ["deep cut to bone or joint", "bleeding not stopping after 10 min pressure", "wound on face or neck", "signs of tetanus"],
+      "steps": [
+        "Wash hands with soap and clean water for 20 seconds",
+        "Press clean cloth firmly on wound for 10 minutes without lifting",
+        "Once bleeding stops, rinse wound gently under clean running water for 5 minutes",
+        "Apply antiseptic (betadine or diluted Dettol) if available",
+        "Cover with clean bandage or cloth tied firmly but not too tight",
+        "Check if person had tetanus injection in last 5 years"
+      ],
+      "medications": [
+        {"name": "Betadine (Povidone-iodine)", "dose": "Apply directly to wound, 2 times daily"},
+        {"name": "Paracetamol", "dose_per_kg": 15, "max_dose_mg": 1000, "frequency": "every 6 hours if pain"}
+      ],
+      "referral_threshold": "deep wound, bone visible, face/neck, won't stop bleeding, wound > 5 cm",
+      "follow_up_days": 3
+    },
+    {
+      "id": "burn_minor",
+      "name": "Burn (Minor)",
+      "category": "wound",
+      "danger_signs": ["burn larger than palm of hand", "burn on face, hands, genitals or joints", "burn appears white or black", "deep burn", "child under 5 with any burn"],
+      "steps": [
+        "Immediately cool burn under cool (not cold) running water for 20 minutes",
+        "Do NOT use ice, butter, toothpaste, or any home remedy",
+        "Remove jewellery and loose clothing near burn BEFORE swelling starts",
+        "Cover loosely with clean cling film or clean plastic bag — do NOT use fluffy cotton",
+        "Give paracetamol for pain",
+        "Do NOT burst any blisters"
+      ],
+      "medications": [
+        {"name": "Paracetamol", "dose_per_kg": 15, "max_dose_mg": 1000, "frequency": "every 6 hours"},
+        {"name": "Silver sulfadiazine cream (if available)", "dose": "Apply thin layer, once daily after cooling"}
+      ],
+      "referral_threshold": "burn on face/hands/genitals, larger than palm, white/black skin, child under 5",
+      "follow_up_days": 2
+    },
+    {
+      "id": "fever",
+      "name": "Fever",
+      "category": "systemic",
+      "danger_signs": ["fever > 5 days", "child cannot drink or breastfeed", "child vomits everything", "convulsions", "very stiff neck", "rash with fever", "fast breathing with fever"],
+      "steps": [
+        "Take temperature — fever is above 37.5°C (99.5°F)",
+        "Give paracetamol by weight (see dosing below)",
+        "Remove extra clothing, keep room ventilated",
+        "Sponge body with lukewarm (NOT cold) water if very hot",
+        "Give extra fluids — water, ORS, coconut water, diluted fruit juice",
+        "Check for malaria if in malaria-endemic area and fever is cyclical",
+        "Check for dengue if rash present or severe joint/eye pain"
+      ],
+      "medications": [
+        {"name": "Paracetamol", "dose_per_kg": 15, "max_dose_mg": 1000, "frequency": "every 6 hours, max 4 doses/day"},
+        {"name": "ORS (Oral Rehydration Solution)", "dose": "200-400 ml after each loose stool, or sip frequently"}
+      ],
+      "referral_threshold": "fever > 5 days, any danger sign present, suspected malaria with vomiting, convulsion",
+      "follow_up_days": 2
+    },
+    {
+      "id": "diarrhea",
+      "name": "Diarrhea / Loose Stools",
+      "category": "digestive",
+      "danger_signs": ["blood in stool", "sunken eyes", "skin pinch returns very slowly", "child not passing urine for 6+ hours", "very drowsy or unconscious", "vomiting everything"],
+      "steps": [
+        "Start ORS immediately — give sips every 5 minutes",
+        "Make ORS at home: 1 litre clean water + 6 flat teaspoons sugar + half teaspoon salt",
+        "Continue breastfeeding for infants",
+        "Give zinc tablet for children 2 months to 5 years (10-20 mg daily for 14 days)",
+        "Offer soft foods — rice, banana, boiled potato — avoid spicy or oily food",
+        "Wash hands with soap after each toilet visit and before food"
+      ],
+      "medications": [
+        {"name": "ORS", "dose": "75 ml/kg over 4 hours for mild dehydration"},
+        {"name": "Zinc tablet", "dose": "10 mg/day under 6 months, 20 mg/day over 6 months, for 14 days"},
+        {"name": "Paracetamol", "dose_per_kg": 15, "max_dose_mg": 1000, "frequency": "every 6 hours if fever"}
+      ],
+      "referral_threshold": "blood in stool, signs of severe dehydration, not passing urine, unconscious",
+      "follow_up_days": 2
+    },
+    {
+      "id": "skin_infection",
+      "name": "Skin Infection / Abscess",
+      "category": "skin",
+      "danger_signs": ["red streaks spreading from wound", "fever with skin infection", "rapidly enlarging redness", "area feels hard and very tender", "infection on face"],
+      "steps": [
+        "Keep the area clean — wash gently with soap and water twice daily",
+        "Apply warm moist cloth (warm compress) for 15-20 minutes, 3-4 times daily to help drain",
+        "Do NOT squeeze or cut an abscess yourself",
+        "Keep wound covered with clean bandage",
+        "Watch for red streaks spreading outward from the infected area — that means refer immediately"
+      ],
+      "medications": [
+        {"name": "Betadine", "dose": "Apply to wound after cleaning, twice daily"},
+        {"name": "Paracetamol", "dose_per_kg": 15, "max_dose_mg": 1000, "frequency": "every 6 hours if pain/fever"}
+      ],
+      "referral_threshold": "red streaks, fever with infection, face infection, rapidly worsening, hard abscess needing drainage",
+      "follow_up_days": 2
+    },
+    {
+      "id": "eye_infection",
+      "name": "Eye Infection (Conjunctivitis)",
+      "category": "eye",
+      "danger_signs": ["loss of vision or blurred vision", "severe eye pain", "cornea looks cloudy", "eyeball is protruding", "trauma to eye"],
+      "steps": [
+        "Wash hands before and after touching eyes",
+        "Gently clean eye discharge with clean cotton wool moistened with clean water, wipe from inner to outer corner",
+        "Use separate cotton piece for each eye",
+        "Do NOT share towels or eye drops",
+        "If newborn with eye discharge — refer within 24 hours (could be gonococcal)"
+      ],
+      "medications": [
+        {"name": "Chloramphenicol 1% eye drops (if available)", "dose": "1 drop in each affected eye, 4 times daily for 5 days"},
+        {"name": "Chloramphenicol 1% eye ointment", "dose": "Apply small amount inside lower eyelid, 3 times daily"}
+      ],
+      "referral_threshold": "vision change, severe pain, cloudy cornea, newborn with discharge, no improvement in 3 days",
+      "follow_up_days": 3
+    },
+    {
+      "id": "snake_bite",
+      "name": "Snake Bite",
+      "category": "emergency",
+      "danger_signs": ["swelling spreading rapidly", "ptosis (drooping eyelid)", "difficulty swallowing or speaking", "bleeding from wound or gums", "shock symptoms", "ANY snake bite should be treated as emergency"],
+      "steps": [
+        "CALL for emergency transport to hospital IMMEDIATELY — do not wait",
+        "Keep patient calm and still — movement spreads venom faster",
+        "Immobilize the bitten limb below heart level — tie with a splint if possible",
+        "Remove rings, watches, tight clothing from bitten limb before swelling",
+        "Do NOT cut the bite, do NOT suck venom, do NOT apply tourniquet, do NOT apply ice",
+        "Note time of bite and try to identify snake if safe to do so (do not handle snake)",
+        "Monitor breathing and pulse while waiting for transport"
+      ],
+      "medications": [],
+      "referral_threshold": "ALL snake bites — refer immediately regardless of symptoms",
+      "follow_up_days": 0,
+      "always_refer": true
+    },
+    {
+      "id": "respiratory_fast_breathing",
+      "name": "Fast Breathing / Difficulty Breathing",
+      "category": "respiratory",
+      "danger_signs": ["chest indrawing (skin pulling in between ribs)", "stridor (noisy breathing)", "cannot speak full sentences", "lips or fingernails turning blue", "infant with fast breathing and fever"],
+      "steps": [
+        "Count breaths per minute — fast breathing = above 60 for under 2 months, above 50 for 2-12 months, above 40 for 1-5 years",
+        "Sit patient upright to help breathing",
+        "Keep airway clear — if infant, ensure head is in neutral position",
+        "Give paracetamol if fever is present",
+        "Do NOT give cough syrups to children under 2",
+        "Monitor closely — if any danger sign develops, refer immediately"
+      ],
+      "medications": [
+        {"name": "Paracetamol", "dose_per_kg": 15, "max_dose_mg": 1000, "frequency": "every 6 hours if fever"}
+      ],
+      "referral_threshold": "chest indrawing, stridor, cyanosis (blue lips), fast breathing in infant with fever, cannot complete sentences",
+      "follow_up_days": 1
+    },
+    {
+      "id": "malnutrition",
+      "name": "Malnutrition (Child)",
+      "category": "nutrition",
+      "danger_signs": ["very visible ribs and shoulder blades", "bilateral pitting oedema (both feet swell when pressed)", "MUAC (mid upper arm circumference) < 11.5 cm", "no appetite for 3 days", "sudden weight loss"],
+      "steps": [
+        "Measure MUAC: wrap tape around mid-point of upper arm — red < 11.5 cm (severe), yellow 11.5-12.5 cm (moderate)",
+        "If MUAC < 11.5 cm or oedema present — refer to nearest nutrition rehabilitation centre immediately",
+        "Encourage breastfeeding for infants under 6 months",
+        "For 6 months+: ensure adequate complementary feeding 3-5 times daily",
+        "Give vitamin A supplement if not given in last 6 months",
+        "Check for infections that may be driving malnutrition"
+      ],
+      "medications": [
+        {"name": "Vitamin A (if not given in 6 months)", "dose": "Under 6 months: 50,000 IU once; 6-12 months: 100,000 IU once; 1-5 years: 200,000 IU once"},
+        {"name": "Ready-to-Use Therapeutic Food (Plumpy'Nut)", "dose": "If available and MUAC < 11.5 cm — give as per packet weight chart"}
+      ],
+      "referral_threshold": "MUAC < 11.5 cm, bilateral oedema, no appetite, unconscious",
+      "follow_up_days": 7
+    },
+    {
+      "id": "dehydration",
+      "name": "Dehydration",
+      "category": "systemic",
+      "danger_signs": ["sunken fontanelle in infants", "no urine for 8+ hours", "skin pinch returns very slowly (> 2 seconds)", "dry mouth and no tears", "very lethargic"],
+      "steps": [
+        "Give ORS immediately — adult: 200-400 ml after each loose stool or vomit",
+        "For child: 75 ml per kg over 4 hours for moderate dehydration",
+        "If vomiting, give small sips (5 ml) every 5 minutes rather than large amounts",
+        "For infants — continue breastfeeding and add ORS",
+        "Re-assess after 4 hours — if improving, continue ORS"
+      ],
+      "medications": [
+        {"name": "ORS", "dose": "Adults: 200-400 ml per episode. Children: 75 ml/kg over 4 hours. Infants: 50 ml/kg over 4 hours."}
+      ],
+      "referral_threshold": "no urine 8+ hours, skin turgor very poor, infant with sunken fontanelle, unable to drink, very lethargic",
+      "follow_up_days": 1
+    },
+    {
+      "id": "animal_bite",
+      "name": "Animal Bite (Dog / Monkey)",
+      "category": "emergency",
+      "danger_signs": ["bite on face, head or neck", "multiple deep bites", "unprovoked attack by animal", "wild or stray animal bite", "bat bite"],
+      "steps": [
+        "Wash wound IMMEDIATELY with soap and running water for 15 minutes — this is the most important step",
+        "Apply antiseptic (betadine or alcohol) after washing",
+        "Do NOT close the wound with stitches initially",
+        "Start anti-rabies vaccination (PEP) at hospital within 24 hours",
+        "Report to ASHA supervisor — rabies post-exposure prophylaxis is free at government hospitals",
+        "If head/neck bite — refer within 6 hours"
+      ],
+      "medications": [
+        {"name": "Betadine", "dose": "Apply after thorough washing with soap and water"},
+        {"name": "Rabies PEP vaccine", "dose": "Start at hospital on Day 0, 3, 7, 14, 28 (WHO Essen schedule)"}
+      ],
+      "referral_threshold": "ALL animal bites for rabies PEP — refer same day. Head/neck bites — refer within 6 hours.",
+      "follow_up_days": 1
+    },
+    {
+      "id": "headache_severe",
+      "name": "Severe Headache",
+      "category": "neurological",
+      "danger_signs": ["sudden worst-ever headache", "stiff neck with headache", "fever with stiff neck and headache", "headache after head injury", "vomiting with headache", "vision changes with headache", "confusion or drowsiness"],
+      "steps": [
+        "Ask: Was onset sudden like a 'thunderclap'? If yes — refer immediately",
+        "Check neck stiffness: ask patient to touch chin to chest — if cannot, refer immediately",
+        "Check for fever — if fever + stiff neck + headache = suspect meningitis, refer urgently",
+        "Give paracetamol for mild headache",
+        "Ensure adequate hydration",
+        "Rest in quiet, dim environment"
+      ],
+      "medications": [
+        {"name": "Paracetamol", "dose_per_kg": 15, "max_dose_mg": 1000, "frequency": "every 6 hours"}
+      ],
+      "referral_threshold": "sudden onset, stiff neck, fever + stiff neck, post-trauma headache, vision changes, confusion, worst headache ever",
+      "follow_up_days": 1
+    },
+    {
+      "id": "chest_pain",
+      "name": "Chest Pain",
+      "category": "emergency",
+      "danger_signs": ["central crushing chest pain", "pain radiating to left arm or jaw", "sweating with chest pain", "shortness of breath with chest pain", "pale or grey face"],
+      "steps": [
+        "Sit patient upright and keep calm",
+        "If crushing/central pain with sweating — suspect heart attack, refer IMMEDIATELY",
+        "If aspirin available and patient is adult and conscious and not allergic — give 300 mg aspirin to chew (not swallow whole)",
+        "Do NOT give food or water",
+        "Monitor pulse and breathing continuously",
+        "Call for transport immediately"
+      ],
+      "medications": [
+        {"name": "Aspirin 300 mg (suspected heart attack only)", "dose": "300 mg chewed once, only if adult, conscious, no aspirin allergy"}
+      ],
+      "referral_threshold": "ALL central chest pain — refer immediately",
+      "follow_up_days": 0,
+      "always_refer": true
+    },
+    {
+      "id": "ear_pain",
+      "name": "Ear Pain / Ear Infection",
+      "category": "ear",
+      "danger_signs": ["pus draining from ear", "redness and swelling behind ear", "fever with ear pain", "child pulling at ear with high fever", "sudden hearing loss"],
+      "steps": [
+        "Do NOT insert anything into ear canal",
+        "Give paracetamol for pain relief",
+        "If pus draining — keep ear dry, tilt head so affected ear faces down",
+        "Do NOT put ear drops unless prescribed by doctor",
+        "For children — watch for fever and irritability"
+      ],
+      "medications": [
+        {"name": "Paracetamol", "dose_per_kg": 15, "max_dose_mg": 1000, "frequency": "every 6 hours"},
+        {"name": "Antibiotic ear drops (Ciprofloxacin) — only if prescribed", "dose": "3-4 drops in ear, 2 times daily for 7 days"}
+      ],
+      "referral_threshold": "pus from ear, swelling behind ear, fever with ear pain in child, sudden hearing loss",
+      "follow_up_days": 3
+    },
+    {
+      "id": "allergic_reaction",
+      "name": "Allergic Reaction",
+      "category": "emergency",
+      "danger_signs": ["throat swelling or difficulty swallowing", "wheezing or difficulty breathing", "widespread hives with any breathing difficulty", "drop in blood pressure (fainting)", "anaphylaxis"],
+      "steps": [
+        "Stop any suspected trigger (food, medicine, insect sting)",
+        "For mild reaction (hives only, no breathing problems) — give chlorphenamine if available",
+        "For breathing difficulty or throat swelling — this is ANAPHYLAXIS — refer immediately",
+        "If adrenaline (epinephrine) auto-injector available — use on outer thigh",
+        "Lay patient flat with legs raised UNLESS breathing difficulty (then sit up)",
+        "Call for emergency transport"
+      ],
+      "medications": [
+        {"name": "Chlorphenamine (Cetrizine) — mild only", "dose": "Adults: 4-8 mg; Child 6-12: 2 mg; once"},
+        {"name": "Adrenaline 0.3 mg IM (if available) — anaphylaxis only", "dose": "0.3-0.5 mg IM in outer thigh, may repeat after 5-15 min"}
+      ],
+      "referral_threshold": "any breathing difficulty, throat swelling, fainting, widespread rash with any systemic symptom",
+      "follow_up_days": 1
+    },
+    {
+      "id": "scabies",
+      "name": "Scabies / Itchy Skin Rash",
+      "category": "skin",
+      "danger_signs": ["secondary bacterial infection (red, warm, pus)", "crusted scabies in immunocompromised person", "widespread rash with fever"],
+      "steps": [
+        "Wash all clothing and bedding in hot water and dry in sun or iron",
+        "All family members must be treated at the same time",
+        "Apply permethrin cream 5% (or benzyl benzoate 25%) from neck down to toes",
+        "Leave on for 8-12 hours then wash off",
+        "Repeat treatment after 1 week",
+        "Trim fingernails to prevent scratching and secondary infection"
+      ],
+      "medications": [
+        {"name": "Permethrin 5% cream", "dose": "Apply neck to toes, wash off after 8-12 hours. Repeat in 1 week."},
+        {"name": "Benzyl benzoate 25% (alternative)", "dose": "Apply neck to toes, 3 nights in a row, wash off each morning. Dilute to 12.5% for children."},
+        {"name": "Paracetamol/antihistamine for itch if severe", "dose": "As per weight"}
+      ],
+      "referral_threshold": "secondary bacterial infection, crusted scabies, outbreak in community (report to block health officer)",
+      "follow_up_days": 7
+    },
+    {
+      "id": "toothache",
+      "name": "Toothache",
+      "category": "dental",
+      "danger_signs": ["swelling of face or jaw", "fever with tooth pain", "difficulty swallowing or opening mouth", "pain spreading to ear or jaw"],
+      "steps": [
+        "Give paracetamol for pain",
+        "Rinse mouth with warm salt water (1/2 teaspoon salt in glass of warm water) every 3-4 hours",
+        "Do NOT place aspirin directly on the tooth — can burn gum tissue",
+        "If oil of cloves (clove oil) available — apply tiny amount with cotton to affected tooth",
+        "Refer to dentist for definitive treatment"
+      ],
+      "medications": [
+        {"name": "Paracetamol", "dose_per_kg": 15, "max_dose_mg": 1000, "frequency": "every 6 hours"},
+        {"name": "Ibuprofen (adults only)", "dose": "400-600 mg every 8 hours with food"}
+      ],
+      "referral_threshold": "facial swelling, fever with tooth pain, difficulty swallowing or opening mouth",
+      "follow_up_days": 3
+    },
+    {
+      "id": "sprain",
+      "name": "Sprain / Muscle Injury",
+      "category": "musculoskeletal",
+      "danger_signs": ["deformity or bone visible", "complete inability to bear weight after ankle injury", "severe swelling immediately after injury", "joint looks dislocated"],
+      "steps": [
+        "R.I.C.E — Rest, Ice (or cold water cloth), Compression (bandage), Elevation (raise above heart)",
+        "Apply cold wet cloth for 20 minutes every 2 hours for first 48 hours",
+        "Wrap with crepe bandage — firm but not cutting circulation",
+        "Raise injured limb above heart level when resting",
+        "Give paracetamol for pain",
+        "Avoid heat, massage, and hot water in first 48 hours"
+      ],
+      "medications": [
+        {"name": "Paracetamol", "dose_per_kg": 15, "max_dose_mg": 1000, "frequency": "every 6 hours"},
+        {"name": "Ibuprofen (adults, no stomach problems)", "dose": "400 mg every 8 hours with food for first 3 days"}
+      ],
+      "referral_threshold": "deformity, complete inability to walk after ankle injury, suspected fracture, dislocated joint",
+      "follow_up_days": 3
+    },
+    {
+      "id": "pregnancy_danger",
+      "name": "Danger Signs in Pregnancy",
+      "category": "maternal",
+      "danger_signs": ["heavy vaginal bleeding", "severe headache in pregnancy", "swelling of face and hands with headache", "fits/convulsions in pregnancy", "baby not moving for 12 hours", "water breaking before 37 weeks"],
+      "steps": [
+        "ANY danger sign in pregnancy — refer to hospital IMMEDIATELY",
+        "Do NOT delay for any reason",
+        "Keep patient calm and lying on left side during transport",
+        "Do NOT give any home remedies for pregnancy danger signs",
+        "Record last menstrual period and gestational age for hospital staff",
+        "Bring antenatal card if available"
+      ],
+      "medications": [],
+      "referral_threshold": "ANY danger sign in pregnancy — always refer immediately",
+      "follow_up_days": 0,
+      "always_refer": true
+    },
+    {
+      "id": "newborn_danger",
+      "name": "Newborn Danger Signs (Under 2 months)",
+      "category": "newborn",
+      "danger_signs": ["not feeding for 2+ feeds", "fast breathing > 60/min", "very low temperature (< 35.5°C)", "yellow skin in first 24 hours", "fits", "bulging fontanelle", "pus from cord or eye"],
+      "steps": [
+        "ANY danger sign in newborn — refer to hospital IMMEDIATELY",
+        "Keep newborn warm during transport (skin-to-skin with mother, cover with blanket)",
+        "Continue breastfeeding during transport if possible",
+        "Do NOT give water, honey, or any other fluid to newborn",
+        "Check and note temperature, breathing rate, and colour for hospital records"
+      ],
+      "medications": [],
+      "referral_threshold": "ANY newborn danger sign — always refer immediately",
+      "follow_up_days": 0,
+      "always_refer": true
+    }
+  ]
+}

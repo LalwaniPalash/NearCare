@@ -1,0 +1,63 @@
+# flutter_gemma requires iOS 16.0+
+platform :ios, '16.0'
+
+# CocoaPods analytics sends network stats synchronously affecting flutter build latency.
+ENV['COCOAPODS_DISABLE_STATS'] = 'true'
+
+project 'Runner', {
+  'Debug' => :debug,
+  'Profile' => :release,
+  'Release' => :release,
+}
+
+def flutter_root
+  generated_xcode_build_settings_path = File.expand_path(File.join('..', 'Flutter', 'Generated.xcconfig'), __FILE__)
+  unless File.exist?(generated_xcode_build_settings_path)
+    raise "#{generated_xcode_build_settings_path} must exist. If you're running pod install manually, make sure flutter pub get is executed first"
+  end
+
+  File.foreach(generated_xcode_build_settings_path) do |line|
+    matches = line.match(/FLUTTER_ROOT\=(.*)/)
+    return matches[1].strip if matches
+  end
+  raise "FLUTTER_ROOT not found in #{generated_xcode_build_settings_path}. Try deleting Generated.xcconfig, then run flutter pub get"
+end
+
+require File.expand_path(File.join('packages', 'flutter_tools', 'bin', 'podhelper'), flutter_root)
+
+flutter_ios_podfile_setup
+
+target 'Runner' do
+  use_frameworks! :linkage => :static
+
+  flutter_install_all_ios_pods File.dirname(File.realpath(__FILE__))
+  target 'RunnerTests' do
+    inherit! :search_paths
+  end
+end
+
+post_install do |installer|
+  installer.pods_project.targets.each do |target|
+    flutter_additional_ios_build_settings(target)
+    target.build_configurations.each do |config|
+      config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '16.0'
+    end
+  end
+
+  # file_picker ships an unnamespaced ObjC class called FileUtils that collides
+  # with Apple's private OSAnalytics.framework FileUtils class, producing
+  # "Class FileUtils is implemented in both ..." warnings and potential crashes.
+  # Rename the ObjC *class* to FPFileUtils while keeping import filenames intact.
+  pub_cache = File.expand_path('~/.pub-cache/hosted/pub.dev')
+  Dir.glob("#{pub_cache}/file_picker-*/ios/**/*.{h,m}").each do |path|
+    next if File.basename(path).include?('umbrella')
+    content = File.read(path)
+    # Rename the class identifier but NOT #import paths (which reference the filename)
+    updated = content
+      .gsub(/@interface FileUtils\b/, '@interface FPFileUtils')
+      .gsub(/@implementation FileUtils\b/, '@implementation FPFileUtils')
+      .gsub(/\[FileUtils /, '[FPFileUtils ')
+      .gsub(/\bFileUtils \*/, 'FPFileUtils *')
+    File.write(path, updated) if updated != content
+  end
+end
